@@ -94,7 +94,7 @@ Analyzer 一般由三部分构成，character filters、tokenizers、token filte
 2. 分词 （Tokenization）
 3. Token 过滤（Token filtering）
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/20037544199ffda0b598216eb128f51602f16b3f/2014-09-07-flow.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/2014-09-07-flow.png)
 
 举例：
 ```
@@ -165,11 +165,11 @@ PUT /blogs
 ```
 现在，我们的集群看起来就像下图所示了有索引的单节点集群，这三个主分片都被分配在 Node 1。
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/20037544199ffda0b598216eb128f51602f16b3f/02-02_one_node.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/02-02_one_node.png)
 
 现在我们创建一个新的节点，cluserter.name和第一个相同
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/7e5a45a55577a37d97543d15f2b9a3a062670cb3/865216-20161113165041170-1578578384.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/865216-20161113165041170-1578578384.png)
 
 当第二个节点加入后，就产生了三个 从分片(replica shards) ，它们分别于三个主分片一一对应。也就意味着即使有一个节点发生了损坏，我们可以保证数据的完整性。
 
@@ -180,7 +180,7 @@ PUT /blogs
 ##### 3)横向扩展
 随着应用需求的增长，我们该如何扩展？如果我们启动第三个节点，集群内会自动重组，这时便成为了三节点集群(cluster-three-nodes)
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/20037544199ffda0b598216eb128f51602f16b3f/02-04_three_nodes.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/02-04_three_nodes.png)
 
 分片已经被重新分配以平衡负载： 
 
@@ -191,7 +191,7 @@ PUT /blogs
 ##### 4)故障恢复
 前文我们已经提到过 Elasticsearch 可以应对节点故障。让我们来尝试一下。如果我们把第一个节点杀掉，我们的集群就会如下图所示：
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/094f45122c9776eedffe288f291da3619395eedc/02-06_node_failure.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/02-06_node_failure.png)
 
 - 被杀掉的节点是主节点。而为了集群的正常工作必须需要一个主节点，所以首先进行的进程就是从各节点中选择了一个新的主节点：Node 2。
 
@@ -215,12 +215,12 @@ routing的值可以是文档的id，也可以是用户自己设置的一个值�
 ##### 2)分片交互
 在如下集群中，可以向这个集群的任何一台NODE发送请求，每一个NODE都有能力处理请求。每一个NODE都知道每一个文档所在的位置所以可以直接将请求路由过去。
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/20037544199ffda0b598216eb128f51602f16b3f/02-04_three_nodes.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/02-04_three_nodes.png)
 
 ##### 3)新建、索引和删除
 新建、索引和删除请求都是写(write)操作，它们必须在主分片上成功完成才能复制到相关的复制分片上。
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/7e5a45a55577a37d97543d15f2b9a3a062670cb3/865216-20161207104235085-1687921480.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/865216-20161207104235085-1687921480.png)
 
 文档在主分片和复制分片上成功新建、索引或删除一个文档必要的顺序步骤：
 
@@ -259,7 +259,7 @@ consistency允许的值为one（只有一个主分片），all（所有主分片
 
 ##### 4)检索文档
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/7e5a45a55577a37d97543d15f2b9a3a062670cb3/865216-20161207104759772-1156442327.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/865216-20161207104759772-1156442327.png)
 
 下面我们罗列在主分片或复制分片上检索一个文档必要的顺序步骤：
 
@@ -275,7 +275,7 @@ consistency允许的值为one（只有一个主分片），all（所有主分片
 ##### 5)局部更新
 update API 结合了之前提到的读和写的模式。
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/7e5a45a55577a37d97543d15f2b9a3a062670cb3/865216-20161207104949632-382585304.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/865216-20161207104949632-382585304.png)
 
 下面我们罗列执行局部更新必要的顺序步骤：
 
@@ -296,9 +296,9 @@ Lucene引入了per-segment搜索的机制。一个segment(片段)是一个完整
 
 新的文档建立时，都是基于内存操作，写入buffer，最后再被写入到磁盘的segment中。每个1s进行同步，这也是es称自己修改操作有1s延迟的原因。
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/7e5a45a55577a37d97543d15f2b9a3a062670cb3/865216-20161113173444920-662994345.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/865216-20161113173444920-662994345.png)
 
-![image](http://git.mucang.cn/weizhang-service/docs/raw/7e5a45a55577a37d97543d15f2b9a3a062670cb3/865216-20161113173449030-265826688.png)
+![image](https://raw.githubusercontent.com/zhouhang/yaoyy/master/865216-20161113173449030-265826688.png)
 
 - 操作首先都在内存中进行，再使用定时的同步策略
 - 每隔一段时间，buffer将会被提交： 一个新的segment(一个额外的新的倒排索引)将被写到磁盘 一个新的提交点(commit point)被写入磁盘，将包含新的segment的名称。 磁盘fsync，所有在内核文件系统中的数据等待被写入到磁盘，来保障它们被物理写入。
